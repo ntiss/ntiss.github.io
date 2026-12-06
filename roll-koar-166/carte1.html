@@ -2,18 +2,9 @@
 <html lang="en">
 
 <head>
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-KVQ0XKWYEB"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'G-KVQ0XKWYEB');
-	</script>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Roll-koar 166 - Une enquête aux origines des collectages...</title>
+  <title>About - Eterna Bootstrap Template</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -35,14 +26,64 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/custom.css" rel="stylesheet">
 
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
 
 	<!-- Make sure you put this AFTER Leaflet's CSS -->
-	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-	<script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js'></script>
-	<link href='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css' rel='stylesheet' />
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+	 
+	<style>
+	
+		.leaflet-container {
+			height: 800px;
+			width: 1200px;
+			align:center;
+			max-width: 100%;
+			max-height: 100%;
+		}
+		
+		/*Legend specific*/
+		.legend {
+		  padding: 6px 8px;
+		  font: 14px Arial, Helvetica, sans-serif;
+		  background: white;
+		  background: rgba(255, 255, 255, 0.8);
+		  /*box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);*/
+		  /*border-radius: 5px;*/
+		  line-height: 24px;
+		  color: #555;
+		}
+		.legend h4 {
+		  text-align: center;
+		  font-size: 16px;
+		  margin: 2px 12px 8px;
+		  color: #777;
+		}
+
+		.legend span {
+		  position: relative;
+		  bottom: 3px;
+		}
+
+		.legend i {
+		  width: 18px;
+		  height: 18px;
+		  float: left;
+		  margin: 0 8px 0 0;
+		  opacity: 0.7;
+		}
+
+		.legend i.icon {
+		  background-size: 18px;
+		  background-color: rgba(255, 255, 255, 1);
+		}
+		
+	</style> 
+	
 
 
   <!-- =======================================================
@@ -70,9 +111,8 @@
         <nav id="navmenu" class="navmenu">
           <ul>
             <li><a href="index.html">Accueil</a></li>
-            <li><a href="memoire.html">Mémoire</a></li>
             <li><a href="ecouter.html">Écouter</a></li>
-            <li class="dropdown"><a href="#" class="active"><span>Cartes</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <li class="dropdown active"><a href="#"><span>Cartes</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
               <ul>
                 <li><a href="carte1.html" class="active">Carte n°1 : Musiques Bretonnes</a></li>			
                 <li><a href="carte2.html">Carte n°2 : Les phonos</a></li>
@@ -103,7 +143,7 @@
         <nav class="breadcrumbs">
           <ol>
             <li><a href="index.html">Accueil</a></li>
-            <li class="current">Carte n°1 : Musiques Bretonnes</li>
+            <li class="current">Carte n°1</li>
           </ol>
         </nav>
       </div>
@@ -126,21 +166,13 @@
 					<script>
 
 						const map = L.map('map').setView([48.25577, -3.8], 9);
-						map.addControl(new L.Control.Fullscreen());
-						var tileUrl = 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png';
+						var tileUrl = 'https://tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png?access-token=m3cpaQjv6nkTBlT1iiiF0PC3TrqwyWdW30uPcBdv0zPkzX3uOK5rpUifTcLjrwZM';
 
 						const tiles = L.tileLayer(tileUrl, {
+							attribution: '<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 							minZoom: 8,
-							maxZoom: 19,				
+							maxZoom: 15,				
 						}).addTo(map);
-
-						// Add geographical labels only layer on top of baselayer
-						var labels = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
-							attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-							pane: 'shadowPane',  // always display on top
-							minZoom: 8,
-							maxZoom: 19,			
-						}).addTo(map)
 
 						// Carte des broiou en overlay.
 						//var imageUrl = 'https://geobreizh.bzh/wp-content/uploads/2020/06/Geobreizh_Bretagne_pays_2_fra.jpg'; // (source, mais image mal orientée)
@@ -3660,8 +3692,7 @@
         <!-- You can delete the links only if you've purchased the pro version. -->
         <!-- Licensing information: https://bootstrapmade.com/license/ -->
         <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        <p>Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></p>
-		<p>Customized by <a href="about.html">Nicolas Tisserand</a></p>
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
       </div>
     </div>
 
@@ -3675,6 +3706,7 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
